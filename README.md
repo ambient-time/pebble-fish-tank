@@ -50,9 +50,9 @@ fish, outlined stonework and a dark tank.
 ## Install
 
 Fish Count is not on the Pebble Appstore. The source here is version 0.2.0,
-which adds the tide waterline; build it from source. `release/` holds the
-earlier 0.1.0 and 0.1.1 PBWs, without tides, with their source ZIPs and
-SHA-256 checksums.
+which adds the tide waterline; build it from source. Check
+[GitHub Releases](https://github.com/ambient-time/pebble-fish-tank/releases)
+for published downloads. Earlier 0.1.0 and 0.1.1 builds do not include tides.
 
 ## Build and test
 
@@ -79,8 +79,18 @@ python test/emulator.py basalt --fresh
 
 Reports and captures go to `build/evidence/`, and each report records the
 SHA-256 of the installed package. The committed reports and screenshots are in
-[evidence/](evidence/). Build logs in earlier commits, and the 0.1.0 and 0.1.1
-source ZIPs, contain absolute paths from the original build machine.
+[evidence/](evidence/). The evidence README distinguishes current 0.2.0
+captures from historical 0.1.1 reports. Raw build logs stay in `build/`.
+
+After generating and validating a local release with `make package`, create
+the tide capture review with:
+
+```sh
+python3 tools/tide_review.py --output build/fish-count-tides.html
+```
+
+The output defaults to that path. Release packages and source archives stay
+in the ignored `release/` directory until published as release assets.
 
 ## How the port works
 

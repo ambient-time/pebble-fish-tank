@@ -13,5 +13,7 @@
   "hostMathTests": "passed",
   "sdk": "4.33.1",
   "buildOutsideSourceTree": "passed",
-  "note": "Canonical PBW remains the binary tied to native screenshots."
+  "note": "Canonical PBW remains the binary tied to native screenshots.",
+  "version": "0.1.1",
+  "evidenceScope": "Historical 0.1.1 evidence; does not validate 0.2.0."
 }
