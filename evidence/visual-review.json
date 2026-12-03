@@ -25,5 +25,7 @@
     "The original fish, kelp, castle, bubbles, gravel and glass-frame composition is preserved.",
     "The noon school and minute-counting plants and nuggets remain visible in color and monochrome."
   ],
-  "limits": "Emulator visual review. Physical-watch readability and battery use remain unmeasured."
+  "limits": "Emulator visual review. Physical-watch readability and battery use remain unmeasured.",
+  "evidenceScope": "Historical 0.1.1 evidence; does not validate 0.2.0.",
+  "frameAvailability": "The referenced screenshots have been replaced by 0.2.0 captures and no longer match the historical hashes."
 }

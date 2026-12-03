@@ -18,14 +18,14 @@ def main():
     archive=out/f'{slug}-{version}-source.zip'
     files=[ROOT/name for name in ['package.json','package-lock.json','wscript','Makefile','README.md','LICENSE','.gitignore','.gitattributes']]
     for directory in ['src','resources','reference','test','tools','evidence']:
-        files.extend(p for p in (ROOT/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.name not in ['independent-build.json','independent-build.log'])
+        files.extend(p for p in (ROOT/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix != '.log' and p.name != 'independent-build.json')
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
         for file in sorted(files):z.write(file,file.relative_to(ROOT))
         assert z.testzip() is None
     with tempfile.TemporaryDirectory(prefix=slug+'-portable-') as temp:
         target=Path(temp)/slug;target.mkdir()
         with zipfile.ZipFile(archive) as z:z.extractall(target)
-        with (ROOT/'evidence/independent-build.log').open('w') as log:
+        with (ROOT/'build/independent-build.log').open('w') as log:
             subprocess.run(['npm','ci','--ignore-scripts'],cwd=target,stdout=log,stderr=subprocess.STDOUT,check=True)
             subprocess.run(['make','test'],cwd=target,stdout=log,stderr=subprocess.STDOUT,check=True)
             cli=shutil.which('pebble') or str(Path.home()/'.local/bin/pebble')
@@ -35,7 +35,7 @@ def main():
             assert z.testzip() is None;info=json.loads(z.read('appinfo.json'))
             assert set(info['targetPlatforms'])==set(package['pebble']['targetPlatforms'])
             assert info['uuid']==package['pebble']['uuid'] and info['versionLabel']==version
-        report={'archiveSHA256':sha(archive),'sourceArchive':archive.name,'independentPBWSHA256':sha(independent),'targets':info['targetPlatforms'],'hostMathTests':'passed','sdk':'4.33.1','buildOutsideSourceTree':'passed','note':'Canonical PBW remains the binary tied to native screenshots.'}
+        report={'version':version,'archiveSHA256':sha(archive),'sourceArchive':archive.name,'independentPBWSHA256':sha(independent),'targets':info['targetPlatforms'],'hostMathTests':'passed','sdk':'4.33.1','buildOutsideSourceTree':'passed','note':'Canonical PBW remains the binary tied to native screenshots.'}
     (ROOT/'evidence/independent-build.json').write_text(json.dumps(report,indent=2)+'\n')
     (out/'SHA256SUMS').write_text(''.join(f'{sha(p)}  {p.name}\n' for p in sorted(out.iterdir()) if p.suffix in ('.pbw','.zip')))
     print(json.dumps(report,indent=2))
